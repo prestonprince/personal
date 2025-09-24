@@ -1,16 +1,185 @@
 ---
-
+import { Picture } from "astro:assets";
+import pfp from "../assets/pfp.jpg";
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+    <style>
+        * {
+            font-family: "Lato", sans-serif;
+        }
+
+        a {
+            color: inherit;
+            font-size: 19px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        p {
+            font-size: 19px;
+        }
+
+        #summaryContainer {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            width: 100%;
+            max-width: 800px;
+            margin-top: 50px;
+        }
+
+        #summary {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: end;
+            gap: 5px;
+            width: 60%;
+        }
+
+        #pfpContainer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40%;
+        }
+
+        #pfp {
+            border-radius: 50%;
+        }
+
+        #links {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding-top: 15px;
+        }
+
+        h1 {
+            padding: 0;
+            margin: 0;
+            text-align: center;
+            font-size: 45px;
+        }
+
+        p {
+            text-align: center;
+            margin: 0;
+        }
+
+        /* Tablet styles */
+        @media (max-width: 768px) {
+            #summaryContainer {
+                width: 90%;
+                margin-top: 30px;
+            }
+
+            #summary {
+                width: 60%;
+                align-items: center;
+            }
+
+            #pfpContainer {
+                width: 40%;
+            }
+
+            #pfp {
+                width: 120px !important;
+                height: 120px !important;
+            }
+        }
+
+        /* Mobile styles */
+        @media (max-width: 480px) {
+            body {
+                padding: 0 15px;
+            }
+
+            #summaryContainer {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 20px;
+            }
+
+            #summary {
+                width: 100%;
+                order: 1;
+                align-items: center;
+            }
+
+            #pfpContainer {
+                display: none; /* Hide profile picture on mobile */
+            }
+
+            #links {
+                padding-top: 5px;
+                gap: 10px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Extra small mobile styles */
+        @media (max-width: 320px) {
+            #links {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+        rel="stylesheet"
+    />
+
+    <title>Preston Prince</title>
+    <body>
+        <div id="summaryContainer">
+            <div id="summary">
+                <h1>Preston Prince</h1>
+                <p>Software Engineer</p>
+                <div id="links">
+                    <a href="https://github.com/prestonprince" target="_blank"
+                        >|GitHub|</a
+                    >
+                    <a
+                        href="https://www.linkedin.com/in/preston-prince-24419124a/"
+                        target="_blank">|LinkedIn|</a
+                    >
+                    <a href="https://x.com/__preem" target="_blank">|Twitter|</a
+                    >
+                </div>
+            </div>
+            <div id="pfpContainer">
+                <Picture
+                    src={pfp}
+                    formats={["avif", "webp"]}
+                    alt="Profile picture"
+                    width={175}
+                    height={175}
+                    fit={"cover"}
+                    id="pfp"
+                />
+            </div>
+        </div>
+    </body>
 </html>
